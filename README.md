@@ -4,3 +4,44 @@ A throwaway repo to try CoC's linked pull requests: one large task split into pu
 CoC merges them by itself once their checks pass.
 
 `src/notes.js` keeps notes in memory. Run the tests with `npm test`.
+
+## Command line
+
+Run one or more commands in order, in a single process:
+
+```text
+node bin/notes.js (add <text> | list | remove <id> | search <text>) ...
+```
+
+Quote text containing spaces. Each `add` or `search` takes exactly one argument,
+even if that argument is a command word. `add` prints the new note as `id: text`;
+`list` and `search` print matching notes in insertion order, one per line.
+Search matches substrings without regard to case; `search ""` matches all notes.
+An empty result prints nothing. `remove` takes a positive integer ID and prints
+`Removed <id>`. Removed IDs are never reused within a run.
+
+Complete example:
+
+```sh
+node bin/notes.js add "Buy milk" add "Call Sam" list search "MILK" remove 1 add "Buy tea" list
+```
+
+Output:
+
+```text
+1: Buy milk
+2: Call Sam
+1: Buy milk
+2: Call Sam
+1: Buy milk
+Removed 1
+3: Buy tea
+2: Call Sam
+3: Buy tea
+```
+
+All commands share one in-memory collection. Nothing persists between runs;
+the next invocation starts empty with ID 1. Unknown commands, missing arguments,
+blank note text, and invalid or unknown IDs print an error and usage to stderr,
+stop further commands, and exit with status 1. Earlier commands have already run.
+Successful runs exit with status 0. Running without commands is an error.
