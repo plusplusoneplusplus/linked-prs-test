@@ -12,3 +12,38 @@ test('keeps notes in the order they were added', () => {
 test('refuses an empty note', () => {
     assert.throws(() => new Notes().add(' '), /needs text/);
 });
+
+test('removes a note and preserves the remaining order and IDs', () => {
+    const notes = new Notes();
+    const first = notes.add('one');
+    const second = notes.add('two');
+    const third = notes.add('three');
+    notes.remove(second.id);
+    assert.deepEqual(notes.list(), [first, third]);
+    assert.equal(notes.add('four').id, 4);
+});
+
+test('throws for unknown and already removed IDs without changing notes', () => {
+    const notes = new Notes();
+    assert.throws(() => notes.remove(1), /Unknown note id/);
+    const first = notes.add('one');
+    const second = notes.add('two');
+    assert.throws(() => notes.remove(99), /Unknown note id/);
+    assert.deepEqual(notes.list(), [first, second]);
+    notes.remove(first.id);
+    assert.throws(() => notes.remove(first.id), /Unknown note id/);
+    assert.deepEqual(notes.list(), [second]);
+});
+
+test('never reuses the highest ID, even after all notes are removed', () => {
+    const notes = new Notes();
+    const first = notes.add('one');
+    const second = notes.add('two');
+    notes.remove(second.id);
+    const third = notes.add('three');
+    assert.equal(third.id, 3);
+    notes.remove(first.id);
+    notes.remove(third.id);
+    assert.deepEqual(notes.list(), []);
+    assert.equal(notes.add('four').id, 4);
+});
