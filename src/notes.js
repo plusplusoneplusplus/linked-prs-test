@@ -1,15 +1,22 @@
 /** Notes kept in memory, in the order they were added. */
 export class Notes {
     #notes = [];
+    #nextId = 1;
 
     add(text) {
         if (!text.trim()) throw new Error('A note needs text');
-        const note = { id: this.#notes.length + 1, text: text.trim() };
+        const note = { id: this.#nextId++, text: text.trim() };
         this.#notes.push(note);
         return note;
     }
 
     list() {
         return [...this.#notes];
+    }
+
+    remove(id) {
+        const index = this.#notes.findIndex(note => note.id === id);
+        if (index === -1) throw new Error(`Unknown note id: ${id}`);
+        this.#notes.splice(index, 1);
     }
 }
