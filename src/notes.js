@@ -14,6 +14,11 @@ export class Notes {
         return [...this.#notes];
     }
 
+    search(text) {
+        const query = text.toLowerCase();
+        return this.#notes.filter(note => note.text.toLowerCase().includes(query));
+    }
+
     remove(id) {
         const index = this.#notes.findIndex(note => note.id === id);
         if (index === -1) throw new Error(`Unknown note id: ${id}`);
