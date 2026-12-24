@@ -13,6 +13,40 @@ test('refuses an empty note', () => {
     assert.throws(() => new Notes().add(' '), /needs text/);
 });
 
+test('search matches substrings regardless of case and preserves list order', () => {
+    const notes = new Notes();
+    const first = notes.add('Buy APPLES');
+    notes.add('Buy bananas');
+    const third = notes.add('Pineapple juice');
+    assert.deepEqual(notes.search('aPpLe'), [first, third]);
+});
+
+test('search returns no matches when no note contains the query', () => {
+    const notes = new Notes();
+    assert.deepEqual(notes.search('apple'), []);
+    notes.add('Buy bananas');
+    assert.deepEqual(notes.search('apple'), []);
+});
+
+test('an empty search returns all notes in list order', () => {
+    const notes = new Notes();
+    assert.deepEqual(notes.search(''), []);
+    const first = notes.add('one');
+    const second = notes.add('two');
+    assert.deepEqual(notes.search(''), [first, second]);
+});
+
+test('search excludes removed notes, including for an empty query', () => {
+    const notes = new Notes();
+    const first = notes.add('Apple pie');
+    const removed = notes.add('Apple juice');
+    const third = notes.add('Apple tart');
+    notes.remove(removed.id);
+    assert.deepEqual(notes.search('APPLE'), [first, third]);
+    assert.deepEqual(notes.search(''), [first, third]);
+    assert.deepEqual(notes.list(), [first, third]);
+});
+
 test('removes a note and preserves the remaining order and IDs', () => {
     const notes = new Notes();
     const first = notes.add('one');
