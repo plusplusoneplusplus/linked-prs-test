@@ -82,6 +82,41 @@ test('never reuses the highest ID, even after all notes are removed', () => {
     assert.equal(notes.add('four').id, 4);
 });
 
+test('edits and trims text while preserving IDs and note order', () => {
+    const notes = new Notes();
+    notes.add('one');
+    const second = notes.add('two');
+    notes.add('three');
+    assert.equal(notes.edit(second.id, ' updated '), second);
+    assert.deepEqual(notes.list(), [
+        { id: 1, text: 'one' },
+        { id: 2, text: 'updated' },
+        { id: 3, text: 'three' },
+    ]);
+    assert.equal(notes.count(), 3);
+    assert.equal(notes.add('four').id, 4);
+});
+
+test('editing an unknown or removed ID throws without changing notes', () => {
+    const notes = new Notes();
+    assert.throws(() => notes.edit(1, 'updated'), /Unknown note id: 1/);
+    notes.add('one');
+    const removed = notes.add('two');
+    notes.remove(removed.id);
+    assert.throws(() => notes.edit(99, 'updated'), /Unknown note id: 99/);
+    assert.throws(() => notes.edit(removed.id, 'updated'), /Unknown note id: 2/);
+    assert.deepEqual(notes.list(), [{ id: 1, text: 'one' }]);
+});
+
+test('editing with empty or whitespace text throws without changing the note', () => {
+    const notes = new Notes();
+    const note = notes.add('one');
+    for (const text of ['', ' \t\n ']) {
+        assert.throws(() => notes.edit(note.id, text), /needs text/);
+        assert.deepEqual(notes.list(), [{ id: 1, text: 'one' }]);
+    }
+});
+
 test('counts the notes', () => {
     const notes = new Notes();
     assert.equal(notes.count(), 0);

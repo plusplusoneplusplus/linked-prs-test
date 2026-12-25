@@ -11,6 +11,7 @@ CoC merges them by itself once their checks pass.
 - `notes.list()`
 - `notes.search(text)`
 - `notes.remove(id)`
+- `notes.edit(id, text)`: updates a note with trimmed text and returns it; throws for unknown IDs or blank text.
 - `notes.count()`
 
 ## Command line
