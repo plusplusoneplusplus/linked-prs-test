@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { Notes } from '../src/notes.js';
 
-const usage = 'Usage: node bin/notes.js (add <text> | list | remove <id> | search <text> | edit <id> <text> | pin <id> | unpin <id>) ...';
+const usage = 'Usage: node bin/notes.js (add <text> | list | get <id> | duplicate <id> | remove <id> | search <text> | edit <id> <text> | pin <id> | unpin <id>) ...';
 const args = process.argv.slice(2);
 const notes = new Notes();
 const print = note => console.log(`${note.id}: ${note.text}`);
@@ -14,7 +14,7 @@ try {
             notes.list().forEach(print);
             continue;
         }
-        if (!['add', 'remove', 'search', 'edit', 'pin', 'unpin'].includes(command)) {
+        if (!['add', 'get', 'duplicate', 'remove', 'search', 'edit', 'pin', 'unpin'].includes(command)) {
             throw new Error(`Unknown command: ${command}`);
         }
         const value = args[++index];

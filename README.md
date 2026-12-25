@@ -23,7 +23,7 @@ CoC merges them by itself once their checks pass.
 Run one or more commands in order, in a single process:
 
 ```text
-node bin/notes.js (add <text> | list | remove <id> | search <text> | edit <id> <text> | pin <id> | unpin <id>) ...
+node bin/notes.js (add <text> | list | get <id> | duplicate <id> | remove <id> | search <text> | edit <id> <text> | pin <id> | unpin <id>) ...
 ```
 
 Quote text containing spaces. Each `add` or `search` takes exactly one text argument,
@@ -33,6 +33,11 @@ even if that argument is a command word. `add` prints the new note as `id: text`
 Search matches substrings without regard to case; `search ""` matches all notes.
 An empty result prints nothing. `remove` takes a positive integer ID and prints
 `Removed <id>`. Removed IDs are never reused within a run.
+
+`get <id>` prints one note as `id: text`. `duplicate <id>` adds a copy with a
+new ID and prints it in the same format. Both take positive integer IDs and
+reject unknown IDs. For example, `node bin/notes.js add "Buy milk" get 1 duplicate 1`
+prints `1: Buy milk`, `1: Buy milk`, and `2: Buy milk` on separate lines.
 
 `edit <id> <text>` replaces a note's text and prints the updated note.
 `pin <id>` and `unpin <id>` set or clear its pinned state and print the note.
