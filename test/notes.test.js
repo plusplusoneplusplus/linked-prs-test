@@ -93,6 +93,7 @@ test('edits and trims text while preserving IDs and note order', () => {
         { id: 2, text: 'updated' },
         { id: 3, text: 'three' },
     ]);
+    assert.equal(notes.count(), 3);
     assert.equal(notes.add('four').id, 4);
 });
 
@@ -114,4 +115,11 @@ test('editing with empty or whitespace text throws without changing the note', (
         assert.throws(() => notes.edit(note.id, text), /needs text/);
         assert.deepEqual(notes.list(), [{ id: 1, text: 'one' }]);
     }
+});
+
+test('counts the notes', () => {
+    const notes = new Notes();
+    assert.equal(notes.count(), 0);
+    notes.add('Buy milk');
+    assert.equal(notes.count(), 1);
 });

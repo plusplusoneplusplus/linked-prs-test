@@ -5,6 +5,15 @@ CoC merges them by itself once their checks pass.
 
 `src/notes.js` keeps notes in memory. Run the tests with `npm test`.
 
+## Methods
+
+- `notes.add(text)`
+- `notes.list()`
+- `notes.search(text)`
+- `notes.remove(id)`
+- `notes.edit(id, text)`: updates a note with trimmed text and returns it; throws for unknown IDs or blank text.
+- `notes.count()`
+
 ## Command line
 
 Run one or more commands in order, in a single process:

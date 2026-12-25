@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- `add`: adds a note.
-- `list`: lists the notes in the order they were added.
-- `remove`: removes a note; its id is not used again.
-- `search`: finds notes by text, ignoring case.
-- `edit`: Update an existing note with trimmed, nonempty text; reject unknown IDs.
+- `add`: adds a note and returns it.
+- `list`: returns the notes, oldest first.
+- `remove`: removes a note for good; its id is never used again.
+- `search`: finds notes that contain a text, ignoring case.
+- `count`: says how many notes there are.
+- `edit`: updates a note with trimmed, nonempty text; rejects unknown IDs.
