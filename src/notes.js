@@ -11,6 +11,12 @@ export class Notes {
         return note;
     }
 
+    get(id) {
+        const note = this.#notes.find(note => note.id === id);
+        if (!note) throw new Error(`Unknown note id: ${id}`);
+        return note;
+    }
+
     list() {
         return [
             ...this.#notes.filter(note => this.#pinned.has(note.id)),

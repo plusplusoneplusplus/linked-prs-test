@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `add`: adds a note and returns it.
+- `get`: returns the note with the given ID; rejects unknown IDs.
 - `list`: lists pinned notes first, preserving insertion order within each group.
 - `remove`: removes a note for good; its id is never used again.
 - `search`: finds notes that contain a text, ignoring case.

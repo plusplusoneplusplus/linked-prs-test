@@ -8,6 +8,7 @@ CoC merges them by itself once their checks pass.
 ## Methods
 
 - `notes.add(text)`
+- `notes.get(id)`: returns the matching note; throws for unknown IDs.
 - `notes.list()`: returns pinned notes first, preserving insertion order within each group.
 - `notes.search(text)`
 - `notes.remove(id)`

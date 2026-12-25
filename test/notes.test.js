@@ -13,6 +13,22 @@ test('refuses an empty note', () => {
     assert.throws(() => new Notes().add(' '), /needs text/);
 });
 
+test('get returns the note with the requested ID', () => {
+    const notes = new Notes();
+    notes.add('one');
+    const second = notes.add('two');
+    assert.equal(notes.get(second.id), second);
+});
+
+test('get throws for unknown and removed IDs', () => {
+    const notes = new Notes();
+    assert.throws(() => notes.get(1), /Unknown note id: 1/);
+    const note = notes.add('one');
+    assert.throws(() => notes.get(99), /Unknown note id: 99/);
+    notes.remove(note.id);
+    assert.throws(() => notes.get(note.id), /Unknown note id: 1/);
+});
+
 test('search matches substrings regardless of case and preserves list order', () => {
     const notes = new Notes();
     const first = notes.add('Buy APPLES');
