@@ -7,6 +7,7 @@ CoC merges them by itself once their checks pass.
 
 ## Methods
 
+- `notes.duplicate(id)`: adds a copy with a new ID; throws for unknown IDs.
 - `notes.add(text)`
 - `notes.get(id)`: returns the matching note; throws for unknown IDs.
 - `notes.list()`: returns pinned notes first, preserving insertion order within each group.

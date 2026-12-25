@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `duplicate`: adds a copy of an existing note with a new ID; rejects unknown IDs.
 - `add`: adds a note and returns it.
 - `get`: returns the note with the given ID; rejects unknown IDs.
 - `list`: lists pinned notes first, preserving insertion order within each group.

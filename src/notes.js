@@ -17,6 +17,10 @@ export class Notes {
         return note;
     }
 
+    duplicate(id) {
+        return this.add(this.get(id).text);
+    }
+
     list() {
         return [
             ...this.#notes.filter(note => this.#pinned.has(note.id)),
