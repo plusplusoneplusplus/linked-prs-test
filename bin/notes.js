@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { Notes } from '../src/notes.js';
 
-const usage = 'Usage: node bin/notes.js (add <text> | list | remove <id> | search <text>) ...';
+const usage = 'Usage: node bin/notes.js (add <text> | list | remove <id> | search <text> | edit <id> <text> | pin <id> | unpin <id>) ...';
 const args = process.argv.slice(2);
 const notes = new Notes();
 const print = note => console.log(`${note.id}: ${note.text}`);
@@ -14,7 +14,7 @@ try {
             notes.list().forEach(print);
             continue;
         }
-        if (!['add', 'remove', 'search'].includes(command)) {
+        if (!['add', 'remove', 'search', 'edit', 'pin', 'unpin'].includes(command)) {
             throw new Error(`Unknown command: ${command}`);
         }
         const value = args[++index];
@@ -27,8 +27,16 @@ try {
             if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) {
                 throw new Error(`Invalid note id: ${value}`);
             }
-            notes.remove(Number(value));
-            console.log(`Removed ${value}`);
+            if (command === 'edit') {
+                const text = args[++index];
+                if (text === undefined) throw new Error('Missing argument for edit');
+                print(notes.edit(Number(value), text));
+            } else if (command === 'remove') {
+                notes.remove(Number(value));
+                console.log(`Removed ${value}`);
+            } else {
+                print(notes[command](Number(value)));
+            }
         }
     }
 } catch (error) {
