@@ -21,15 +21,21 @@ CoC merges them by itself once their checks pass.
 Run one or more commands in order, in a single process:
 
 ```text
-node bin/notes.js (add <text> | list | remove <id> | search <text>) ...
+node bin/notes.js (add <text> | list | remove <id> | search <text> | edit <id> <text> | pin <id> | unpin <id>) ...
 ```
 
-Quote text containing spaces. Each `add` or `search` takes exactly one argument,
+Quote text containing spaces. Each `add` or `search` takes exactly one text argument,
 even if that argument is a command word. `add` prints the new note as `id: text`;
-`list` and `search` print matching notes in insertion order, one per line.
+`list` prints pinned notes first, then unpinned notes, each in insertion order.
+`search` prints matching notes in insertion order, one per line.
 Search matches substrings without regard to case; `search ""` matches all notes.
 An empty result prints nothing. `remove` takes a positive integer ID and prints
 `Removed <id>`. Removed IDs are never reused within a run.
+
+`edit <id> <text>` replaces a note's text and prints the updated note.
+`pin <id>` and `unpin <id>` set or clear its pinned state and print the note.
+These commands take positive integer IDs. Edit takes exactly one text argument,
+even if it is a command word. Pinning or unpinning twice has the same effect as once.
 
 Complete example:
 
