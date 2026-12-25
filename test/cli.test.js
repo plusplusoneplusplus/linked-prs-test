@@ -70,7 +70,7 @@ test('edit consumes a command word as text', () => {
     assert.equal(result.stdout, '1: one\n1: list\n1: list\n');
 });
 
-for (const command of ['edit', 'pin', 'unpin']) {
+for (const command of ['get', 'duplicate', 'edit', 'pin', 'unpin']) {
     for (const [args, message] of [
         [[command], `Missing argument for ${command}`],
         [['add', 'one', command, '99', 'text'], 'Unknown note id: 99'],
@@ -90,3 +90,14 @@ for (const command of ['edit', 'pin', 'unpin']) {
         });
     }
 }
+
+test('gets one note and duplicates it with a fresh ID in shared state', () => {
+    const result = run('add', 'one', 'add', 'two', 'remove', '2', 'get', '1',
+        'duplicate', '1', 'edit', '3', 'copy', 'get', '1', 'get', '3', 'list');
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stderr, '');
+    assert.equal(result.stdout, [
+        '1: one', '2: two', 'Removed 2', '1: one', '3: one', '3: copy',
+        '1: one', '3: copy', '1: one', '3: copy', '',
+    ].join('\n'));
+});
