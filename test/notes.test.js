@@ -29,6 +29,41 @@ test('get throws for unknown and removed IDs', () => {
     assert.throws(() => notes.get(note.id), /Unknown note id: 1/);
 });
 
+test('duplicate adds an independent copy of the requested note', () => {
+    const notes = new Notes();
+    const source = notes.add('one');
+    notes.add('two');
+    const copy = notes.duplicate(source.id);
+    assert.equal(copy.text, source.text);
+    assert.notEqual(copy, source);
+    assert.deepEqual(notes.list(), [source, { id: 2, text: 'two' }, copy]);
+    notes.edit(copy.id, 'changed');
+    assert.equal(source.text, 'one');
+});
+
+test('duplicate assigns a fresh ID from the shared sequence', () => {
+    const notes = new Notes();
+    const source = notes.add('one');
+    const removed = notes.add('two');
+    notes.remove(removed.id);
+    const copy = notes.duplicate(source.id);
+    assert.equal(copy.id, 3);
+    assert.equal(notes.get(copy.id), copy);
+    assert.equal(notes.add('three').id, 4);
+});
+
+test('duplicate rejects unknown and removed source IDs without changing notes', () => {
+    const notes = new Notes();
+    const source = notes.add('one');
+    const removed = notes.add('two');
+    notes.remove(removed.id);
+    for (const id of [99, removed.id]) {
+        assert.throws(() => notes.duplicate(id), { message: `Unknown note id: ${id}` });
+        assert.deepEqual(notes.list(), [source]);
+    }
+    assert.equal(notes.add('three').id, 3);
+});
+
 test('search matches substrings regardless of case and preserves list order', () => {
     const notes = new Notes();
     const first = notes.add('Buy APPLES');
