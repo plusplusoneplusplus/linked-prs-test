@@ -123,3 +123,50 @@ test('counts the notes', () => {
     notes.add('Buy milk');
     assert.equal(notes.count(), 1);
 });
+
+test('pinning is repeatable and lists pinned notes first in insertion order', () => {
+    const notes = new Notes();
+    const first = notes.add('one');
+    const second = notes.add('two');
+    const third = notes.add('three');
+    const fourth = notes.add('four');
+    assert.equal(notes.pin(fourth.id), fourth);
+    notes.pin(second.id);
+    notes.pin(second.id);
+    assert.deepEqual(notes.list(), [second, fourth, first, third]);
+    notes.edit(second.id, 'updated');
+    assert.equal(notes.list()[0].text, 'updated');
+    const listed = notes.list();
+    listed.reverse();
+    assert.deepEqual(notes.list(), [second, fourth, first, third]);
+});
+
+test('unpinning restores insertion order and is repeatable', () => {
+    const notes = new Notes();
+    const first = notes.add('one');
+    const second = notes.add('two');
+    const third = notes.add('three');
+    notes.pin(first.id);
+    notes.pin(third.id);
+    assert.equal(notes.unpin(first.id), first);
+    notes.unpin(first.id);
+    assert.deepEqual(notes.list(), [third, first, second]);
+    notes.unpin(third.id);
+    assert.deepEqual(notes.list(), [first, second, third]);
+});
+
+test('pin and unpin reject unknown and removed IDs without changing the list', () => {
+    const notes = new Notes();
+    const first = notes.add('one');
+    const second = notes.add('two');
+    notes.pin(second.id);
+    for (const method of ['pin', 'unpin']) {
+        assert.throws(() => notes[method](99), /Unknown note id: 99/);
+        assert.deepEqual(notes.list(), [second, first]);
+    }
+    notes.remove(second.id);
+    for (const method of ['pin', 'unpin']) {
+        assert.throws(() => notes[method](second.id), /Unknown note id: 2/);
+        assert.deepEqual(notes.list(), [first]);
+    }
+});
