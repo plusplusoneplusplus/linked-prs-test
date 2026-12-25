@@ -13,3 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm test
       - run: node scripts/check-changelog.mjs
+      - if: github.event_name == 'pull_request'
+        run: node scripts/check-pull-request.mjs
+        env:
+          PULL_REQUEST: ${{ github.event.number }}
