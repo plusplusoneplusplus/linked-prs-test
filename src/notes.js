@@ -1,7 +1,8 @@
-/** Notes kept in memory, in the order they were added. */
+/** Notes kept in memory, listed pinned first, then in insertion order. */
 export class Notes {
     #notes = [];
     #nextId = 1;
+    #pinned = new Set();
 
     add(text) {
         if (!text.trim()) throw new Error('A note needs text');
@@ -11,7 +12,10 @@ export class Notes {
     }
 
     list() {
-        return [...this.#notes];
+        return [
+            ...this.#notes.filter(note => this.#pinned.has(note.id)),
+            ...this.#notes.filter(note => !this.#pinned.has(note.id)),
+        ];
     }
 
     search(text) {
@@ -31,6 +35,21 @@ export class Notes {
         const index = this.#notes.findIndex(note => note.id === id);
         if (index === -1) throw new Error(`Unknown note id: ${id}`);
         this.#notes.splice(index, 1);
+        this.#pinned.delete(id);
+    }
+
+    pin(id) {
+        const note = this.#notes.find(note => note.id === id);
+        if (!note) throw new Error(`Unknown note id: ${id}`);
+        this.#pinned.add(id);
+        return note;
+    }
+
+    unpin(id) {
+        const note = this.#notes.find(note => note.id === id);
+        if (!note) throw new Error(`Unknown note id: ${id}`);
+        this.#pinned.delete(id);
+        return note;
     }
 
     count() {
