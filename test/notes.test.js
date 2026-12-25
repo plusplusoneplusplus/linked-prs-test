@@ -81,3 +81,10 @@ test('never reuses the highest ID, even after all notes are removed', () => {
     assert.deepEqual(notes.list(), []);
     assert.equal(notes.add('four').id, 4);
 });
+
+test('counts the notes', () => {
+    const notes = new Notes();
+    assert.equal(notes.count(), 0);
+    notes.add('Buy milk');
+    assert.equal(notes.count(), 1);
+});

@@ -24,4 +24,8 @@ export class Notes {
         if (index === -1) throw new Error(`Unknown note id: ${id}`);
         this.#notes.splice(index, 1);
     }
+
+    count() {
+        return this.#notes.length;
+    }
 }
